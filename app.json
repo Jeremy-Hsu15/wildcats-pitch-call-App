@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Wildcats Baseball",
+    "slug": "wildcats-baseball",
+    "version": "2.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "WHS-baseball",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1A33"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.Ming.wildcats.baseball.pitchapp",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Allow Wildcats Baseball to connect to the ESP32 receiver device via Bluetooth.",
+        "NSBluetoothPeripheralUsageDescription": "Allow Wildcats Baseball to connect to the ESP32 receiver device via Bluetooth."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0B1A33"
+      },
+      "package": "com.Ming.wildcats.baseball.pitchapp",
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": [
+            "peripheral",
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Allow $(PRODUCT_NAME) to connect to the pitcher receiver device"
+        }
+      ],
+      "react-native-permissions"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
